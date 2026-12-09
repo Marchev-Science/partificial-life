@@ -10,6 +10,8 @@ A browser-based particle simulation for studying self-organization. Adjust inter
 
 **Publisher:** Eudaimonia Production Ltd., Sofia Bulgaria
 
+**Latest release:** [2026](https://github.com/Marchev-Science/partificial-life/releases/tag/2026)
+
 [![DOI 10.5281/zenodo.25026631](https://zenodo.org/badge/DOI/10.5281/zenodo.25026631.svg)](https://doi.org/10.5281/zenodo.25026631)
 
 <a class="primary-link" href="https://basaga.org/basaga_files/partificial-life/index.html">Run the simulation on Basaga</a>

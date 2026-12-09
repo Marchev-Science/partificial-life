@@ -1,5 +1,6 @@
 ---
 title: Configuration
+math: true
 ---
 
 # Configuration  
@@ -81,7 +82,7 @@ When saving, the app exports (at minimum):
 ### Population
 
 * **INITIAL\_COUNT** — starting population per colour; save/export assumes equal counts.
-  *Default:* `100`. *Try:* **20–300** per colour (remember the physics is $O(N^2)$).
+  *Default:* `100`. *Try:* **20–300** per colour (remember the physics is $$O(N^2)$$).
 * **MAX\_COUNT** — per-colour slider max in the UI.
   *Default:* `300`. *Try:* **100–500** (raising it increases peak cost; total max ≈ `5 × MAX_COUNT`).&#x20;
 * **AUTO\_START** — if `true`, sim starts running on load.
@@ -89,7 +90,7 @@ When saving, the app exports (at minimum):
 
 ### Interaction radius (neighborhood)
 
-* **INTERACTION\_RANGE\_INIT** — current cutoff distance $R$ for pair forces; linear falloff to zero at $R$.
+* **INTERACTION\_RANGE\_INIT** — current cutoff distance $$R$$ for pair forces; linear falloff to zero at $$R$$.
   *Default:* `20`. *Try:* **10–100** (≈ 1–10% of `CANVAS_SIZE`; too large feels globally coupled).
 * **INTERACTION\_RANGE\_MIN / MAX** — UI slider bounds for the above.
   *Defaults:* `5` / `200`. Adjust if you change `CANVAS_SIZE` drastically.&#x20;
@@ -99,13 +100,13 @@ When saving, the app exports (at minimum):
 * **SPEED** — global acceleration scale applied to the summed forces.
   *Default:* `0.05`. *Try:* **0.01–0.2** (higher = more lively but can overshoot; co-tune with `DAMP`).
 * **DAMP** — velocity damping factor per step (multiplicative).
-  *Default:* `0.95`. *Try:* **0.90–0.995** (must be $0<\text{DAMP}<1$; closer to 1 = floatier).&#x20;
-* **INTERACTIONS** — 5×5 strength matrix $k_{ab}$ in **\[−1.0, +1.0]** (step 0.1 via the number-lock UI). Diagonal = same-colour cohesion; off-diagonals = cross-colour attraction/repulsion. Asymmetry $k_{ab}\ne k_{ba}$ allowed.
+  *Default:* `0.95`. *Try:* **0.90–0.995** (must be $$0<\text{DAMP}<1$$; closer to 1 = floatier).&#x20;
+* **INTERACTIONS** — 5×5 strength matrix $$k_{ab}$$ in **\[−1.0, +1.0]** (step 0.1 via the number-lock UI). Diagonal = same-colour cohesion; off-diagonals = cross-colour attraction/repulsion. Asymmetry $$k_{ab}\ne k_{ba}$$ allowed.
   *Default:* all zeros. *Try:* **−0.8…+0.8** for stability headroom.
 
 ### Metrics & charts
 
-* **ENTROPY\_K** — $k$ for k-NN spatial entropy estimator.
+* **ENTROPY\_K** — $$k$$ for k-NN spatial entropy estimator.
   *Default:* `3`. *Try:* **3–10** (must be < population; larger smooths but blurs local structure).&#x20;
 * **METRICS\_HISTORY\_LENGTH** — max stored points per series (older trimmed).
   *Default:* `3000`. *Try:* **200–5000** (higher = longer sparkline memory; small CPU/RAM impact).&#x20;

@@ -1,5 +1,6 @@
 ---
 title: Simulation concept
+math: true
 ---
 
 # Particle Life Concept
@@ -36,22 +37,22 @@ All series are trimmed to `METRICS_HISTORY_LENGTH` and redrawn every `CHART_TICK
 
 ## Species & couplings
 
-Let there be five species $\mathcal{S} = \\{ 1, 2, 3, 4, 5 \\}$ (e.g., Red…Pink).  
-Interactions are encoded in a $5\times5$ **coupling matrix** $K = [k_{ab}]$, where $k_{ab} \in [-1,1]$ is the strength exerted **by** species $b$ **on** species $a$.
+Let there be five species $$\mathcal{S} = \{ 1, 2, 3, 4, 5 \}$$ (e.g., Red…Pink).<br>
+Interactions are encoded in a $$5\times5$$ **coupling matrix** $$K = [k_{ab}]$$, where $$k_{ab} \in [-1,1]$$ is the strength exerted **by** species $$b$$ **on** species $$a$$.
 
-* $k_{ab} > 0$: attraction of $a$ toward $b$.
-* $k_{ab} < 0$: repulsion of $a$ from $b$.
-* $k_{ab} = 0$: no force within range.
+* $$k_{ab} > 0$$: attraction of $$a$$ toward $$b$$.
+* $$k_{ab} < 0$$: repulsion of $$a$$ from $$b$$.
+* $$k_{ab} = 0$$: no force within range.
 
-Asymmetry is allowed ($k_{ab} \ne k_{ba}$), which yields **non-reciprocal** interactions and generally non-conservative dynamics (useful to model active matter).
+Asymmetry is allowed ($$k_{ab} \ne k_{ba}$$), which yields **non-reciprocal** interactions and generally non-conservative dynamics (useful to model active matter).
 
 ---
 
 
 ## Finite-range pairwise force
 
-Let $R>0$ be the **interaction range**. Forces vanish beyond $R$.
-For particle $i$ of species $a$ and particle $j$ of species $b$:
+Let $$R>0$$ be the **interaction range**. Forces vanish beyond $$R$$.
+For particle $$i$$ of species $$a$$ and particle $$j$$ of species $$b$$:
 
 (1)
 
@@ -61,12 +62,12 @@ $$
 \phi(r) = \max\bigl(0,1 - \tfrac{r}{R}\bigr)
 $$
 
-* Linear taper to zero at $r=R$ keeps the field short-ranged and Lipschitz.
-* The magnitude at contact ($r\to 0$) tends to $|k_{ab}|$.
+* Linear taper to zero at $$r=R$$ keeps the field short-ranged and Lipschitz.
+* The magnitude at contact ($$r\to 0$$) tends to $$\lvert k_{ab}\rvert$$.
 
 ### Potential view (inside range)
 
-Within $r \le R$, (1) is the negative gradient of a piecewise quadratic potential:
+Within $$r \le R$$, (1) is the negative gradient of a piecewise quadratic potential:
 
 (2)
 
@@ -75,16 +76,16 @@ U_{ab}(r) = -k_{ab}\left(r - \tfrac{r^2}{2R}\right), \quad
 \mathbf{F}_{i \leftarrow j} = -\frac{dU_{ab}}{dr}\,\hat{\mathbf{r}}_{ij}
 $$
 
-Outside range, $U_{ab}$ is constant, so no force.
+Outside range, $$U_{ab}$$ is constant, so no force.
 
 ---
 
 ## Short-range separation (“hard-core”)
 
-To avoid overlap, impose a **minimum centre-to-centre distance** $r_{\min}>0$ (e.g., radius×factor).
+To avoid overlap, impose a **minimum centre-to-centre distance** $$r_{\min}>0$$ (e.g., radius×factor).
 **The shipped implementation is not a force term**: after the integration step (5) below, every
-overlapping pair with $r_{ij} < r_{\min}$ is resolved by an instantaneous positional correction,
-splitting the overlap distance equally between the two particles along $\hat{\mathbf{r}}_{ij}$:
+overlapping pair with $$r_{ij} < r_{\min}$$ is resolved by an instantaneous positional correction,
+splitting the overlap distance equally between the two particles along $$\hat{\mathbf{r}}_{ij}$$:
 
 (3)
 
@@ -93,8 +94,8 @@ $$
 \mathbf{x}_j \mathrel{+}= \tfrac{1}{2}(r_{\min}-r_{ij})\,\hat{\mathbf{r}}_{ij}
 $$
 
-applied only when $r_{ij} < r_{\min}$. (An earlier draft of this document described a continuous
-spring-force analogue $\mathbf{F}^{\text{sep}}=\gamma\max(0,r_{\min}-r_{ij})\hat{\mathbf{r}}_{ij}$;
+applied only when $$r_{ij} < r_{\min}$$. (An earlier draft of this document described a continuous
+spring-force analogue $$\mathbf{F}^{\text{sep}}=\gamma\max(0,r_{\min}-r_{ij})\hat{\mathbf{r}}_{ij}$$;
 that force is not implemented — the code performs the constraint-projection form above directly.)
 
 ---
@@ -102,8 +103,8 @@ that force is not implemented — the code performs the constraint-projection fo
 ## Total force and time stepping (with damping)
 
 The pairwise force (1) is the only force term in the implementation — the hard-core separation
-(3) is applied as a positional correction after integration, not summed into $\mathbf{F}_i$.
-Total force on particle $i$ (species $a$):
+(3) is applied as a positional correction after integration, not summed into $$\mathbf{F}_i$$.
+Total force on particle $$i$$ (species $$a$$):
 
 (4)
 
@@ -111,9 +112,9 @@ $$
 \mathbf{F}_i = \sum_{j\ne i}\mathbf{F}_{i\leftarrow j}
 $$
 
-Each simulation frame is one fixed step ($\Delta t = 1$ tick); the code applies a semi-implicit
-(symplectic) Euler update with $\alpha=$ `SPEED` as the force-to-acceleration scale and
-$D=$ `DAMP` $\in(0,1)$ the per-tick velocity retention:
+Each simulation frame is one fixed step ($$\Delta t = 1$$ tick); the code applies a semi-implicit
+(symplectic) Euler update with $$\alpha=$$ `SPEED` as the force-to-acceleration scale and
+$$D=$$ `DAMP` $$\in(0,1)$$ the per-tick velocity retention:
 
 (5)
 
@@ -121,8 +122,8 @@ $$
 \mathbf{v}_i^{t+1} = D\left(\mathbf{v}_i^{t} + \alpha\,\mathbf{F}_i^{t}\right),\qquad \mathbf{x}_i^{t+1} = \mathrm{wrap}\left(\mathbf{x}_i^{t} + \mathbf{v}_i^{t+1}\right)
 $$
 
-where $\mathrm{wrap}([x,y]) = ([x\bmod L],[y\bmod L])$ maps positions back to $[0,L)$ per component,
-followed by the separation correction (3). Because $D<1$ and $K$ may be asymmetric, momentum and
+where $$\mathrm{wrap}([x,y]) = ([x\bmod L],[y\bmod L])$$ maps positions back to $$[0,L)$$ per component,
+followed by the separation correction (3). Because $$D<1$$ and $$K$$ may be asymmetric, momentum and
 mechanical energy are **not** conserved (this is typical for visually stable, interactive particle
 systems).
 
@@ -130,7 +131,7 @@ systems).
 
 ## “Every pair” across five species
 
-Let species indices $a,b\in\\{1,\dots,5\\}$. For **any** pair $(a,b)$, the pairwise law is the same as (1), parameterized by $k_{ab}$. Concretely:
+Let species indices $$a,b\in\{1,\dots,5\}$$. For **any** pair $$(a,b)$$, the pairwise law is the same as (1), parameterized by $$k_{ab}$$. Concretely:
 
 (6)
 
@@ -141,15 +142,15 @@ $$
 
 That yields 25 interaction channels:
 
-* **Self-interactions**: $k_{11}, k_{22},\dots,k_{55}$ (control cohesion/dispersion of each colour).
-* **Cross-interactions**: $k_{ab}$ for $a\ne b$ (control hetero-species attraction/repulsion).
-  If $k_{ab}=k_{ba}$ for all $a,b$, the field is reciprocal; if not, directed couplings can produce rotation, chasing, or steady non-equilibrium flows.
+* **Self-interactions**: $$k_{11}, k_{22},\dots,k_{55}$$ (control cohesion/dispersion of each colour).
+* **Cross-interactions**: $$k_{ab}$$ for $$a\ne b$$ (control hetero-species attraction/repulsion).
+  If $$k_{ab}=k_{ba}$$ for all $$a,b$$, the field is reciprocal; if not, directed couplings can produce rotation, chasing, or steady non-equilibrium flows.
 
 ---
 
 ## 7) Torus-world principle
 
-* **Definition** The 2-torus $\mathbb{T}^2$ identifies opposite edges: exiting right re-enters left; top connects to bottom. Mathematically: positions live in $[0,L)^2/\sim$ where $(x,y)\sim(x\pm L,y)\sim(x,y\pm L)$.
+* **Definition** The 2-torus $$\mathbb{T}^2$$ identifies opposite edges: exiting right re-enters left; top connects to bottom. Mathematically: positions live in $$[0,L)^2/\sim$$ where $$(x,y)\sim(x\pm L,y)\sim(x,y\pm L)$$.
 * **Functionality**
   1. Removes boundary artifacts (no walls).
   2. Preserves mean density.
@@ -158,12 +159,12 @@ That yields 25 interaction channels:
 
   * Compute forces with the **minimal image** displacement (Section 2).
   * Integrate positions and then apply the **wrap** map (5).
-  * Distances and neighbourhood queries must always use the toroidal metric; Euclidean distance in $[0,L]^2$ without wrapping is incorrect near edges.
+  * Distances and neighbourhood queries must always use the toroidal metric; Euclidean distance in $$[0,L]^2$$ without wrapping is incorrect near edges.
 
 ### Toroidal displacement (periodic boundaries)
 
-The domain is a square of side $L$ with **periodic boundary conditions** (a flat 2-torus $\mathbb{T}^2$).
-For particles $i$ and $j$ at positions $\mathbf{x}_i, \mathbf{x}_j \in [0,L)^2$, define the **minimal-image** displacement:
+The domain is a square of side $$L$$ with **periodic boundary conditions** (a flat 2-torus $$\mathbb{T}^2$$).
+For particles $$i$$ and $$j$$ at positions $$\mathbf{x}_i, \mathbf{x}_j \in [0,L)^2$$, define the **minimal-image** displacement:
 
 $$
 \Delta x = \bigl((x_j - x_i + \tfrac{L}{2}) \bmod L\bigr) - \tfrac{L}{2},\quad
@@ -185,7 +186,7 @@ r_{ij} = \lVert \mathbf{r}_{ij} \rVert_2,
 $$
 
 
-with a tiny $\varepsilon$ to avoid division by zero.
+with a tiny $$\varepsilon$$ to avoid division by zero.
 
 This yields the **toroidal distance** and direction, ensuring interactions “across edges” use the shortest wrap-around path.
 
@@ -224,11 +225,11 @@ for each pair (i, j), i < j:
 
 ## Practical notes
 
-* **Tuning:** Increase $R$ for larger neighbourhoods; use $k_{aa}>0$ for cohesive same-colour clusters; set selected $k_{ab}<0$ to create inter-species segregation.
-* **Stability:** Larger $|K|$ or $R$ may require stronger damping $D$ (or smaller $\Delta t$) to avoid overshoot.
-* **Non-reciprocal design:** Choosing $k_{ab}\neq k_{ba}$ can generate pursuit/escape motifs and persistent swirl patterns that cannot be captured by symmetric potentials.
+* **Tuning:** Increase $$R$$ for larger neighbourhoods; use $$k_{aa}>0$$ for cohesive same-colour clusters; set selected $$k_{ab}<0$$ to create inter-species segregation.
+* **Stability:** Larger $$\lvert K\rvert$$ or $$R$$ may require stronger damping $$D$$ (or smaller $$\Delta t$$) to avoid overshoot.
+* **Non-reciprocal design:** Choosing $$k_{ab}\neq k_{ba}$$ can generate pursuit/escape motifs and persistent swirl patterns that cannot be captured by symmetric potentials.
 
-If you want, I can tailor this to specific numeric defaults (e.g., your $R$, $r_{\min}$, $D$, $\Delta t$) or derive a continuous-time limit.
+If you want, I can tailor this to specific numeric defaults (e.g., your $$R$$, $$r_{\min}$$, $$D$$, $$\Delta t$$) or derive a continuous-time limit.
 
 
 
