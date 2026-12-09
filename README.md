@@ -9,6 +9,8 @@ A zero-dependency, browser-only particle system with live controls, a 5×5 inter
 
 **Publisher:** Eudaimonia Production Ltd., Sofia Bulgaria
 
+**Latest release:** [2026](https://github.com/Marchev-Science/partificial-life/releases/tag/2026)
+
 [![DOI 10.5281/zenodo.25026631](https://zenodo.org/badge/DOI/10.5281/zenodo.25026631.svg)](https://doi.org/10.5281/zenodo.25026631)
 
 - [Project documentation](docs/index.md)
@@ -31,8 +33,8 @@ A zero-dependency, browser-only particle system with live controls, a 5×5 inter
 ## 🏁 Quick start
 
 1. Clone or download this repo.
-2. Open `index.html` in a modern browser—no build, no server required.
-3. (Optional) Open `test.html` for the API test harness.
+2. Open `codebase/index.html` in a modern browser—no build, no server required.
+3. (Optional) Open `codebase/test.html` for the API test harness.
 
 ---
 
