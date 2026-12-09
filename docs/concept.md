@@ -1,3 +1,7 @@
+---
+title: Simulation concept
+---
+
 # Particle Life Concept
 
 ## 🧠 How it works (high level)
@@ -230,10 +234,10 @@ If you want, I can tailor this to specific numeric defaults (e.g., your $R$, $r_
 
 
 ## Read also:  
-* [Overview](/README.md)
-* [General concept](/docs/concept.md)
-* [Detailed methododology on metrics](/docs/metrics.md)
-* [Working with configurations](/docs/configs.md)
-* [Working with the API](/docs/api.md)
+* [Overview](index.md)
+* [General concept](concept.md)
+* [Detailed methododology on metrics](metrics.md)
+* [Working with configurations](configs.md)
+* [Working with the API](api.md)
 
 

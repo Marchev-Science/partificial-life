@@ -1,3 +1,7 @@
+---
+title: Metrics
+---
+
 # Partificial life metrics  
 
 Listing metrics that practitioners of pattern-formation, complex-systems, and agent-based modelling commonly use. Below are concise, implementation-ready definitions of the **five metrics** you asked to keep, adjusted to match your simulation’s specifics (continuous screen, multicolour particles).  No code—just the mathematics, what each term means, and practical notes.
@@ -187,11 +191,11 @@ Use CVI alongside the four base metrics: the latter tell you *what* is happening
 
 
 ## Read also:  
-* [Overview](/README.md)
-* [General concept](/docs/concept.md)
-* [Detailed methododology on metrics](/docs/metrics.md)
-* [Working with configurations](/docs/configs.md)
-* [Working with the API](/docs/api.md)
+* [Overview](index.md)
+* [General concept](concept.md)
+* [Detailed methododology on metrics](metrics.md)
+* [Working with configurations](configs.md)
+* [Working with the API](api.md)
 
 
 

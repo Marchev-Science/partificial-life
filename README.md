@@ -5,9 +5,14 @@ A zero-dependency, browser-only particle system with live controls, a 5×5 inter
 
 ---
 
-## Current implementations
+**Author:** Angel Marchev, Jr.
 
-For educational and research purposes https://basaga.org/basaga_files/partificial-life/index.html   
+**Publisher:** Eudaimonia Production Ltd., Sofia Bulgaria
+
+[![DOI 10.5281/zenodo.25026631](https://zenodo.org/badge/DOI/10.5281/zenodo.25026631.svg)](https://doi.org/10.5281/zenodo.25026631)
+
+- [Project documentation](docs/index.md)
+- [Run the simulation on Basaga](https://basaga.org/basaga_files/partificial-life/index.html)
 
 ---
 

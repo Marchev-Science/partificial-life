@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url != '/' %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
+  <link rel="stylesheet" href="{{ '/assets/project.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header">
+    <nav aria-label="Project">
+      <a class="brand" href="{{ '/' | relative_url }}">Partificial Life</a>
+      <a href="https://github.com/Marchev-Science/partificial-life">GitHub repository</a>
+    </nav>
+  </header>
+  <main>
+    {{ content }}
+  </main>
+</body>
+</html>
